@@ -1,0 +1,10 @@
+{
+  "name": "magical-winter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive 3D ASCII Christmas tree grown in the browser.",
+  "scripts": {
+    "start": "python3 -m http.server 3000"
+  }
+}

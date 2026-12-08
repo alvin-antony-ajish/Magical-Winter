@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Magical Winter — grow your own ASCII Christmas tree</title>
+<meta name="description" content="Type a name and watch a three-dimensional ASCII Christmas tree grow, spin and glow. Customise it, save a PNG, copy the text or share the link. Free, in your browser.">
+<meta name="theme-color" content="#040a16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23040a16'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23bfe9ff' font-family='monospace'%3E*%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#tree-stage">Skip to the tree</a>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M12 2v4M12 6 8 12h8L12 6ZM12 11 7 18h10l-5-7ZM12 18v4"/>
+      <path d="M9 22h6" opacity=".55"/>
+    </svg>
+    <span class="brand-name">Magical <em>Winter</em></span>
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    <button class="text-link" type="button" id="about-open">About</button>
+    <button class="text-link" type="button" id="share-top">Share</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span></span>An interactive Christmas keepsake<span></span></p>
+    <h1 id="hero-title">Grow a tree<br><em>out of winter light</em></h1>
+    <p class="hero-copy">Type a name, choose a frost, and watch a three-dimensional ASCII tree assemble itself — ring by ring, under the northern lights.</p>
+  </section>
+
+  <section class="stage-shell" id="tree-stage" aria-label="Your animated ASCII Christmas tree">
+    <div class="stage" id="stage">
+      <canvas id="sky" class="layer" aria-hidden="true"></canvas>
+      <canvas id="tree" class="layer" role="img" aria-label="An animated three-dimensional ASCII Christmas tree"></canvas>
+      <div class="stage-frame" aria-hidden="true">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      </div>
+      <span class="stage-badge" aria-hidden="true">3D ASCII · live</span>
+      <div class="stage-tools">
+        <button class="icon-button" type="button" id="fullscreen" aria-label="View the tree fullscreen" title="Fullscreen">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+            <path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/>
+          </svg>
+        </button>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+
+    <form class="personalize" id="personalize" autocomplete="off">
+      <div class="field-head">
+        <label class="label" for="name">Name on the tree</label>
+        <span class="field-hint">up to 18 characters</span>
+      </div>
+      <div class="personalize-row">
+        <input id="name" name="name" type="text" maxlength="18" placeholder="e.g. Aurora" spellcheck="false" enterkeyhint="done">
+        <button class="button primary" type="submit">Generate</button>
+      </div>
+      <p class="privacy">Made in your browser. The name is never uploaded or stored.</p>
+    </form>
+  </section>
+
+  <section class="studio" aria-labelledby="studio-title">
+    <div class="studio-head">
+      <h2 id="studio-title">Shape the frost</h2>
+      <p>Every change appears on the tree at once.</p>
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <span class="label">Tree appearance</span>
+        <span class="select">
+          <select id="theme" aria-label="Tree appearance"></select>
+        </span>
+      </div>
+      <div class="control">
+        <span class="label">Ornaments</span>
+        <span class="select">
+          <select id="ornament" aria-label="Ornament style"></select>
+        </span>
+      </div>
+      <div class="control">
+        <span class="label">Light pattern</span>
+        <span class="select">
+          <select id="lights" aria-label="Light pattern"></select>
+        </span>
+      </div>
+      <div class="control">
+        <span class="label">Background</span>
+        <span class="select">
+          <select id="background" aria-label="Background style"></select>
+        </span>
+      </div>
+      <div class="control">
+        <span class="label" id="size-label">Tree size</span>
+        <div class="segmented" role="group" aria-labelledby="size-label">
+          <button type="button" data-size="small">Small</button>
+          <button type="button" data-size="medium">Medium</button>
+          <button type="button" data-size="large">Large</button>
+        </div>
+      </div>
+      <div class="control">
+        <label class="label" for="speed">Animation speed <output id="speed-out" for="speed">1.0×</output></label>
+        <input id="speed" type="range" min="0.3" max="2" step="0.1" value="1">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="button ghost" type="button" id="restart">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M13.5 8a5.5 5.5 0 1 1-1.9-4.2M13.5 2.5v3.6H10"/>
+        </svg>
+        Restart animation
+      </button>
+      <button class="button ghost" type="button" id="pause" aria-pressed="false">
+        <svg class="ico ico-pause" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="4" y="3" width="2.6" height="10" rx="0.6"/><rect x="9.4" y="3" width="2.6" height="10" rx="0.6"/></svg>
+        <svg class="ico ico-play" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" hidden><path d="M5 3.2v9.6L13 8z"/></svg>
+        <span class="pause-text">Pause</span>
+      </button>
+      <span class="actions-gap" aria-hidden="true"></span>
+      <button class="button ghost" type="button" id="download">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 11.5V13h11v-1.5"/>
+        </svg>
+        Download PNG
+      </button>
+      <button class="button ghost" type="button" id="copy">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+          <rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 2.5h-8v8"/>
+        </svg>
+        Copy ASCII
+      </button>
+      <button class="button ghost" type="button" id="share">
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M8 10.5V2m0 0L5 5m3-3 3 3M3 9v4.5h10V9"/>
+        </svg>
+        Share tree
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="greeting">Merry Christmas, and a quiet, starry winter.</p>
+    <p class="credits">
+      Drawn with nothing but HTML, CSS, canvas and a little affection for terminals.
+      No accounts, no tracking, no uploads. Foliage is sampled on a physical cone, so the
+      tree you see is genuinely rotating in three dimensions.
+    </p>
+    <p class="colophon">Magical Winter · <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<dialog class="about-dialog" id="about" aria-labelledby="about-title">
+  <button class="icon-button close" type="button" id="about-close" aria-label="Close about">
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg>
+  </button>
+  <p class="eyebrow"><span></span>About<span></span></p>
+  <h2 id="about-title">What is an ASCII Christmas tree?</h2>
+  <p>Long before images loaded instantly, a tree had to be drawn with whatever the keyboard offered: asterisks for needles, <code>o</code> for baubles, slashes for branches. ASCII art grew up in terminals, emails and forums, and the Christmas tree has been its warmest subject ever since.</p>
+  <p>Magical Winter takes that tradition into motion. The tree is a cloud of points on a tiered cone. Every frame each point is rotated, tilted and projected with true perspective, then written into a character grid. A depth buffer keeps whatever is nearest, so branches genuinely pass in front of one another as the tree turns.</p>
+  <h3>Three small things to try</h3>
+  <ul>
+    <li>Type a name and press <strong>Generate</strong> to grow the tree again.</li>
+    <li>Change the frost, ornaments or light pattern — the tree updates as you choose.</li>
+    <li>Save a PNG, copy the plain-text tree, or share a link that carries your whole setup.</li>
+  </ul>
+  <p class="dialog-note">Everything happens locally. Your name is written into a URL fragment only when you choose to share, and never reaches a server.</p>
+</dialog>
+
+<noscript><p class="noscript">Magical Winter needs JavaScript to grow its tree. Please enable it and reload.</p></noscript>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
