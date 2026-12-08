@@ -1,2 +1,2 @@
-# Christmas-ASCII-Tree
+# Magical Winter
 Make Christmas tree using ASCII texts!
